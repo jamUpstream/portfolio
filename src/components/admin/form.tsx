@@ -16,7 +16,7 @@ const fieldLabels: Record<string, string> = {
   project_id: "Project", browser_url: "Browser address or window title", project_link: "Project link",
 };
 
-export function ActionForm({ action, children, heading, submit, submitTo, alternateSubmit, compact = false, warn = false }: {
+export function ActionForm({ action, children, heading, submit, submitTo, alternateSubmit, compact = false, warn = false, inlineError = false }: {
   action: FormAction;
   children?: ReactNode;
   heading?: string;
@@ -25,12 +25,14 @@ export function ActionForm({ action, children, heading, submit, submitTo, altern
   alternateSubmit?: { label: string; name: string; value: string };
   compact?: boolean;
   warn?: boolean;
+  inlineError?: boolean;
 }) {
   const router = useRouter();
   const dialog = useContext(DialogContext);
   const formId = useId();
   const [pending, startTransition] = useTransition();
   const [fieldErrors, setFieldErrors] = useState<ActionResult["fields"]>();
+  const [submitError, setSubmitError] = useState<string>();
   const dirty = useRef(false);
 
   useEffect(() => {
@@ -62,6 +64,11 @@ export function ActionForm({ action, children, heading, submit, submitTo, altern
     if (pending) return;
     const data = new FormData(event.currentTarget, (event.nativeEvent as SubmitEvent).submitter);
     setFieldErrors(undefined);
+    setSubmitError(undefined);
+    function showError(message: string) {
+      if (inlineError) setSubmitError(message);
+      else toast.error(message, { toasterId: dialog?.notificationId });
+    }
     startTransition(async () => {
       try {
         const outcome = await action(data);
@@ -72,10 +79,10 @@ export function ActionForm({ action, children, heading, submit, submitTo, altern
           if (outcome.redirectTo) router.push(outcome.redirectTo);
         } else {
           setFieldErrors(outcome.fields);
-          toast.error(outcome.message, { toasterId: dialog?.notificationId });
+          showError(outcome.message);
         }
       } catch {
-        toast.error("The request failed. Try again.", { toasterId: dialog?.notificationId });
+        showError("The request failed. Try again.");
       }
     });
   }
@@ -89,6 +96,7 @@ export function ActionForm({ action, children, heading, submit, submitTo, altern
   return <form id={formId} className={compact ? styles.compact : styles.form} data-pending={pending} onSubmit={submitForm} onInput={() => { dirty.current = true; }}>
     {heading && <div className={styles.title}><h1>{heading}</h1>{buttons}</div>}
     {children}
+    {submitError && <p className={styles.formError} role="alert">{submitError}</p>}
     {!heading && (actions ? createPortal(buttons, actions) : buttons)}
     {fieldErrors && <div className={styles.message}>
       <ul className={styles.errors} aria-label="Field errors">

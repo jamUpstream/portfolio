@@ -1,23 +1,47 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ActionForm, Field } from "@/components/admin/form";
-import { signIn } from "@/lib/admin/actions";
+import { LoginForm } from "@/components/admin/login-form";
+import { Arrow } from "@/components/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { supabaseConfig } from "@/lib/supabase/config";
 import { administrator } from "@/lib/supabase/server";
-import styles from "../admin.module.css";
+import cover from "../../../../docs/readme/cover.webp";
+import styles from "./login.module.css";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Admin sign-in" };
 
 export default async function Login() {
   if (await administrator()) redirect("/admin");
-  return <main className={styles.login}>
-    <div className={styles.title}><div><h1>Portfolio admin</h1><p>Sign in to edit your portfolio.</p></div></div>
-    {supabaseConfig()
-      ? <ActionForm action={signIn} submit="Sign in">
-        <Field name="email" label="Email" type="email" autoComplete="username" />
-        <Field name="password" label="Password" type="password" autoComplete="current-password" />
-      </ActionForm>
-      : <p className={styles.helper}>The portfolio database must be connected before sign-in is available.</p>}
-    <div className={styles.panel}><Link className={styles.button} href="/" target="_blank" rel="noopener">View site</Link></div>
-  </main>;
+  const configured = Boolean(supabaseConfig());
+
+  return <div className={styles.screen}>
+    <header className={styles.header}>
+      <span className={styles.brand}>James Tercenio</span>
+      <div className={styles.utilities}>
+        <Link className={styles.siteLink} href="/" target="_blank" rel="noopener" aria-label="View site in a new tab">
+          <span>View site</span><Arrow />
+        </Link>
+        <ThemeToggle />
+      </div>
+    </header>
+    <main className={styles.layout}>
+      <div className={styles.formRegion}>
+        <section className={styles.card} aria-labelledby="login-heading">
+          <div className={styles.intro}>
+            <h1 id="login-heading">Sign in</h1>
+            <p>Use your admin account to manage the portfolio.</p>
+          </div>
+          {configured
+            ? <LoginForm />
+            : <p className={styles.unavailable}>Connect the portfolio database to enable sign-in.</p>}
+        </section>
+      </div>
+      <div className={styles.visual} aria-hidden="true">
+        <Image src={cover} alt="" fill unoptimized loading="eager" />
+      </div>
+    </main>
+  </div>;
 }

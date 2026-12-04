@@ -64,8 +64,8 @@
 .sectionHeader{align-items:center;margin-bottom:var(--s2)}
 .panel .sectionHeader h2{margin:0}
 .title p,.helper{color:var(--muted)}
-.login{width:min(calc(100% - 2 * var(--pad)),450px);padding:var(--s7) 0;margin-inline:auto}
 .form{display:grid;gap:var(--s2)}
+.formError{padding:var(--s1) var(--s2);border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 58%,var(--line));font-size:.875rem}
 .compact{display:inline-flex;gap:var(--s1);align-items:center;flex-wrap:wrap}
 .compact:has(.message){display:flex}
 .message{margin-block:var(--s1);font-size:var(--t-label);width:100%}
