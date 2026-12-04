@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Mono, Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
+import { BackToTop } from "@/components/back-to-top";
 import { seedSettings } from "@/lib/seed";
 import { siteUrl } from "@/lib/site-url";
 import "../../design/tokens.css";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <div id="theme-curtain" className="curtain theme-curtain" aria-hidden="true"><span /></div>
         {children}
+        <BackToTop />
       </body>
     </html>
   );

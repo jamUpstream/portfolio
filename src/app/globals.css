@@ -2,6 +2,9 @@ html {
   --display: var(--font-display), system-ui, sans-serif;
   --sans: var(--font-sans), system-ui, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
+  --back-to-top-size: 48px;
+  --back-to-top-inset: clamp(16px, 3vw, 28px);
+  --back-to-top-bottom: max(var(--back-to-top-inset), calc(env(safe-area-inset-bottom) + 8px));
   color-scheme: light;
 }
 [data-theme="dark"] { color-scheme: dark; }
@@ -9,6 +12,29 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: var(--t-body)/
 .muted { color: var(--muted); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 [id] { scroll-margin-top: var(--s6); }
+
+.back-to-top {
+  position: fixed;
+  right: max(var(--back-to-top-inset), calc(env(safe-area-inset-right) + 8px));
+  bottom: var(--back-to-top-bottom);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: var(--back-to-top-size);
+  height: var(--back-to-top-size);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 18%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.back-to-top:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 6px var(--bg); }
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover { background: var(--bg); color: var(--ink); border-color: var(--ink); }
+}
 
 .curtain { position: fixed; inset: 0; z-index: 100; background: var(--curtain-bg, var(--inv-bg)); color: var(--curtain-ink, var(--inv-ink)); display: grid; place-items: center; transform: translateY(100%); pointer-events: none; }
 .curtain span { font-family: var(--display); font-size: clamp(2.5rem, 8vw, 6rem); letter-spacing: -.02em; opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .6s var(--ease); }
