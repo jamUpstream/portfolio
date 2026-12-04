@@ -1,0 +1,48 @@
+# Dependencies and framework output
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment
+.env*
+!.env.example
+/supabase/.branches/
+/supabase/.temp/
+
+# Test runs, logs, and preview exports
+output/
+tmp/
+coverage/
+.playwright-cli/
+playwright-report/
+test-results/
+*.log
+__pycache__/
+*.pyc
+
+# Local design and asset work
+/BUILD_PROMPT.md
+/IMAGE_PREVIEW_PROMPT.md
+/DECISIONS.md
+/PROGRESS.md
+/PREVIEWS.md
+/DESIGN_BRIEF.md
+/SCREENS_AND_COMPONENTS.md
+/index.html
+/tokens.css
+/assets/raw/
+/assets/preview-paper.png
+/scripts/make-previews.py
+/public/projects/
+
+# Editor and system files
+.idea/
+.vscode/*.local.*
+.DS_Store
+Thumbs.db
+Desktop.ini

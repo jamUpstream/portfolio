@@ -1,0 +1,28 @@
+/* Portfolio design tokens — locked at mockup v3 */
+:root{
+  /* color (light) */
+  --bg:#F3F0E9; --ink:#121211; --muted:#6F6C64; --line:#D9D5CA;
+  --inv-bg:#121211; --inv-ink:#F3F0E9; /* footer + page-transition curtain */
+  /* type families */
+  --display:'Schibsted Grotesk','Instrument Sans',system-ui,sans-serif; /* weight 600 headlines, 500 lead text */
+  --sans:'Instrument Sans',system-ui,sans-serif;                        /* body 400 */
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;                        /* labels, uppercase, .08em tracking */
+  /* type scale (fluid) */
+  --t-label:.75rem;
+  --t-body:1.0625rem;
+  --t-lead:clamp(1.25rem,1.05rem + .7vw,1.625rem);
+  --t-h3:clamp(1.75rem,1.3rem + 1.5vw,2.5rem);
+  --t-h2:clamp(2.5rem,1.6rem + 3.4vw,4.5rem);
+  --t-display:clamp(2.75rem,1.2rem + 5.4vw,6.5rem);
+  /* spacing (8px base) */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:144px;
+  --sec:clamp(96px,11vw,144px);
+  --pad:clamp(20px,4vw,56px);
+  /* motion */
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+[data-theme="dark"]{
+  --bg:#0F0F0E; --ink:#EFEBE2; --muted:#8E8A80; --line:#262523;
+  --inv-bg:#EFEBE2; --inv-ink:#0F0F0E;
+}
+/* Display letter-spacing: hero -.045em, h2 -.04em, project h1 -.05em; line-height .95-1.02. Radius: 0 except pills (999px) and device frames. No italics anywhere; emphasis = --muted color. */

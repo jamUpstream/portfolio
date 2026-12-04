@@ -1,0 +1,27 @@
+html {
+  --display: var(--font-display), system-ui, sans-serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--t-body)/1.6 var(--sans); }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[id] { scroll-margin-top: var(--s6); }
+
+.curtain { position: fixed; inset: 0; z-index: 100; background: var(--curtain-bg, var(--inv-bg)); color: var(--curtain-ink, var(--inv-ink)); display: grid; place-items: center; transform: translateY(100%); pointer-events: none; }
+.curtain span { font-family: var(--display); font-size: clamp(2.5rem, 8vw, 6rem); letter-spacing: -.02em; opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .6s var(--ease); }
+.curtain.show span { opacity: 1; transform: none; }
+.curtain.cover { transform: none; transition: transform .65s var(--ease); pointer-events: auto; }
+.curtain.leave { transform: translateY(-100%); transition: transform .75s var(--ease); }
+.theme-curtain { visibility: hidden; z-index: 150; }
+.theme-curtain:is(.cover, .leave) { visibility: visible; }
+/* The revealed page should already be in the selected theme. */
+html:has(.theme-curtain:is(.cover, .leave)) :is(body, .site-footer, .toggle i) { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .theme-curtain { display: none; }
+  :is(body, .site-footer, .toggle i) { transition: none; }
+}

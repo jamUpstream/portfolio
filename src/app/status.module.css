@@ -1,0 +1,6 @@
+.status{max-width:1480px;margin:auto;padding:var(--s8) var(--pad);min-height:75svh}
+.status h1{font:600 var(--t-h2)/1.02 var(--display);letter-spacing:-.04em;margin:var(--s2) 0 var(--s4)}
+.code{color:var(--muted);font:400 var(--t-label) var(--mono)}
+.status a,.status button{display:inline-block;text-decoration:underline;text-underline-offset:.2em;color:inherit}
+.status button{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3)}
