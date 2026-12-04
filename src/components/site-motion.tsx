@@ -29,7 +29,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
     function update() {
       observer.disconnect();
       site?.classList.toggle("motion-ready", !preference.matches);
-      if (!preference.matches) site?.querySelectorAll(".rv,.line-mask,.rule").forEach(element => observer.observe(element));
+      if (!preference.matches) site?.querySelectorAll(".rv,.project .line-mask,.rule").forEach(element => observer.observe(element));
     }
     update();
     preference.addEventListener("change", update);
