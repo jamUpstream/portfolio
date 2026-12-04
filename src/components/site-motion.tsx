@@ -16,6 +16,9 @@ export function SiteMotion({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
+    const { dataset } = document.documentElement;
+    if (path !== "/") delete dataset.homeEntry;
+    else if (!dataset.homeEntry || dataset.homeEntry === "pending") dataset.homeEntry = "playing";
     const site = shell.current;
     if (!site || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(entries => {
@@ -29,7 +32,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
     function update() {
       observer.disconnect();
       site?.classList.toggle("motion-ready", !preference.matches);
-      if (!preference.matches) site?.querySelectorAll(".rv,.project .line-mask,.rule").forEach(element => observer.observe(element));
+      if (!preference.matches) site?.querySelectorAll(".rv,.project .line-mask").forEach(element => observer.observe(element));
     }
     update();
     preference.addEventListener("change", update);

@@ -18,10 +18,10 @@ export default async function Home() {
           <h1>{renderMarkup(settings.hero_headline, true)}</h1>
           <div className="rule-wrap"><div className="rule" /></div>
           <div className="hero-meta">
-            <span className="label rv" style={delay(0.9)}>Intro</span>
-            <p className="rv" style={delay(1)}>{settings.hero_intro}</p>
-            {settings.availability_on && <div className="status rv" style={delay(1.1)}><span className="dot" /><span className="label">{settings.availability_text}</span></div>}
-            <div className="scroll-cue label rv" style={delay(1.2)}>Scroll <Arrow direction="down" /></div>
+            <span className="label" style={delay(0.9)}>Intro</span>
+            <p style={delay(1)}>{settings.hero_intro}</p>
+            {settings.availability_on && <div className="status" style={delay(1.1)}><span className="dot" /><span className="label">{settings.availability_text}</span></div>}
+            <div className="scroll-cue label" style={delay(1.2)}>Scroll <Arrow direction="down" /></div>
           </div>
         </section>
         <section id="work" className="wrap" aria-label="Selected work">

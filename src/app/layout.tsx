@@ -10,6 +10,15 @@ const display = Schibsted_Grotesk({ subsets: ["latin"], weight: ["500", "600", "
 const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" });
 const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 const themeScript = `(()=>{let theme;try{theme=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=theme==='dark'||(theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'})()`;
+const homeEntryScript = `(() => {
+  if (location.pathname !== '/') return;
+  const root = document.documentElement;
+  const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  root.dataset.homeEntry = reload ? 'reload' : 'pending';
+  if (!reload) setTimeout(() => {
+    if (root.dataset.homeEntry === 'pending') root.dataset.homeEntry = 'static';
+  }, 3000);
+})()`;
 const description = "James Tercenio designs and builds mobile and web apps from first sketch to working product.";
 
 export const metadata: Metadata = {
@@ -26,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Apply the saved theme while parsing the document, before the body renders. */}
         <script id="portfolio-theme" dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script id="portfolio-home-entry" dangerouslySetInnerHTML={{ __html: homeEntryScript }} />
       </head>
       <body>
         <div id="theme-curtain" className="curtain theme-curtain" aria-hidden="true"><span /></div>
