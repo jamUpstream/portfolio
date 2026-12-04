@@ -13,6 +13,11 @@ export function BackToTop() {
 
   return <button type="button" className="back-to-top" aria-label="Back to top" title="Back to top"
     onClick={event => {
+      if (window.location.hash) {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        window.history.replaceState(null, "", url);
+      }
       if (event.detail === 0) document.querySelector<HTMLElement>('main[tabindex="-1"]')?.focus({ preventScroll: true });
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
