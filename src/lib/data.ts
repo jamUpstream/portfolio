@@ -33,6 +33,7 @@ const getPublishedPortfolio = unstable_cache(async (config: ReturnType<typeof su
       ...seedSettings,
       ...settings.data,
       browser_title: settings.data.browser_title ?? seedSettings.browser_title,
+      studio_url: settings.data.studio_url ?? "",
       github_url: settings.data.github_url ?? "",
       linkedin_url: settings.data.linkedin_url ?? "",
       resume_url: settings.data.resume_url ?? "",

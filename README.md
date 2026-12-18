@@ -62,6 +62,10 @@ Open [localhost:3000](http://localhost:3000). Without a Supabase connection, the
 
 The public site lists published projects. Files in the `project-media` bucket are accessible through their direct URLs.
 
+### Connect Portfolio Studio
+
+Deploy [Portfolio Studio](https://github.com/jamUpstream/portfolio-studio) separately. After verifying its public address, open **Admin → Site content → Portfolio Studio**, paste the HTTPS address into **Studio URL**, and save. **Explore in 3D** appears in the public header. Clear the field and save to hide the button. The setting uses the existing site settings permissions.
+
 ## Checks and deployment
 
 ```sh

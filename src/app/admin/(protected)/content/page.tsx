@@ -19,6 +19,11 @@ export default async function Content() {
       <Field name="browser_title" label="Browser tab title" value={values.browser_title ?? seedSettings.browser_title} maxLength={200} />
     </fieldset>
     <fieldset className={`${styles.group} ${styles.contentFields}`}>
+      <legend className={styles.groupLegend}>Portfolio Studio</legend>
+      <Field name="studio_url" label="Studio URL" value={values.studio_url} required={false} maxLength={2048} />
+      <p className={styles.helper}>Paste the live studio address to show “Explore in 3D” in the header. Clear this field to hide it.</p>
+    </fieldset>
+    <fieldset className={`${styles.group} ${styles.contentFields}`}>
       <legend className={styles.groupLegend}>Homepage intro</legend>
       <Field name="hero_headline" label="Hero headline" value={values.hero_headline} markup />
       <Field name="hero_intro" label="Intro" value={values.hero_intro} rows={3} />

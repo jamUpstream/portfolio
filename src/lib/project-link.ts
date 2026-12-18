@@ -17,3 +17,11 @@ export function normalizeProjectLink(value: string) {
   if (!/^[^:/?#@\s\\]+\.[^:/?#@\s\\]+(?=[:/?#]|$)/.test(input)) return null;
   return projectLink(`https://${input}`)?.href ?? null;
 }
+
+export function studioHref(value: string | null | undefined, local = false) {
+  const href = value && normalizeProjectLink(value);
+  if (!href) return null;
+  const url = new URL(href);
+  if (url.protocol === "https:") return href;
+  return local && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ? href : null;
+}

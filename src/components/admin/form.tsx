@@ -11,6 +11,7 @@ import { DialogContext } from "./dialog";
 
 const fieldLabels: Record<string, string> = {
   browser_title: "Browser tab title",
+  studio_url: "Studio URL",
   id: "Record", overview_1: "First overview paragraph", overview_2: "Second overview paragraph",
   availability_on: "Open to work", github_url: "GitHub URL", linkedin_url: "LinkedIn URL", resume_url: "Résumé URL",
   project_id: "Project", browser_url: "Browser address or window title", project_link: "Project link",

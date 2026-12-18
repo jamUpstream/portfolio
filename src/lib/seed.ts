@@ -1,5 +1,6 @@
 export const seedSettings = {
   browser_title: "James Tercenio — Product builder",
+  studio_url: "",
   hero_headline: "I build *small,* *sharp* software.",
   hero_intro: "I'm James, a product builder. I plan, design and ship mobile and web apps, end to end, from first sketch to the version people actually use.",
   availability_on: true,

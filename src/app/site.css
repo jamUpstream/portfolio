@@ -18,8 +18,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .site-nav{display:flex;gap:32px;align-items:center}
 .site-nav a{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;position:relative}
 .site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.site-nav .studio-link{border:1px solid currentColor;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.site-nav .studio-link::after{display:none}
 @media(hover:hover) and (pointer:fine){
   .site-nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .site-nav .studio-link:hover{background:white;color:black}
 }
 .toggle{width:52px;height:26px;border:1px solid currentColor;border-radius:999px;position:relative}
 .toggle i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:currentColor;transition:transform .5s var(--ease)}
@@ -27,9 +30,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(max-width:720px){.site-nav a.hide-m{display:none}.site-nav{gap:18px}}
 @media(max-width:840px){.site-nav:has(.studio-link){gap:16px}}
 @media(max-width:450px){
+  .site-header:has(.studio-link) .wrap{padding-inline:clamp(10px,calc(25vw - 70px),20px)}
   .site-header:has(.studio-link) .brand{font-size:1rem;line-height:1.1;width:min-content}
   .site-nav:has(.studio-link){gap:clamp(8px,calc(10vw - 24px),16px)}
   .site-nav:has(.studio-link) a{font-size:.6875rem;letter-spacing:.04em}
+  .site-nav .studio-link{padding-inline:7px}
 }
 
 /* reveal */

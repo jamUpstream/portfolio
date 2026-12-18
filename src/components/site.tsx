@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { renderMarkup } from "@/lib/markup";
-import { projectLink } from "@/lib/project-link";
+import { getPortfolio } from "@/lib/data";
+import { studioHref } from "@/lib/project-link";
 import type { seedSettings } from "@/lib/seed";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -13,8 +14,11 @@ export function Arrow({ direction = "out" }: { direction?: "out" | "back" | "dow
   return <svg aria-hidden="true" width={width} height={height} viewBox={`0 0 ${width} ${height}`} fill="none" stroke="currentColor" strokeWidth="1.4"><path d={path} /></svg>;
 }
 
-export function Header() {
-  const studio = projectLink(process.env.STUDIO_URL);
+export async function Header() {
+  const { settings } = await getPortfolio();
+  const local = process.env.NODE_ENV === "development";
+  const preview = local || process.env.VERCEL_ENV === "preview";
+  const studio = studioHref(settings.studio_url || (preview ? process.env.STUDIO_URL : undefined), local);
   return (
     <header className="site-header">
       <div className="wrap">
@@ -24,7 +28,7 @@ export function Header() {
           <Link href="/#about" className="hide-m">About</Link>
           <Link href="/#experience" className="hide-m">Experience</Link>
           <Link href="/#contact">Contact</Link>
-          {studio && <a href={studio.href} className="studio-link">Explore in 3D</a>}
+          {studio && <a href={studio} className="studio-link">Explore in 3D</a>}
           <ThemeToggle />
         </nav>
       </div>

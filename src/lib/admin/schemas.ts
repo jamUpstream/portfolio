@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { normalizeProjectLink } from "../project-link";
+import { normalizeProjectLink, studioHref } from "../project-link";
 
 export const id = z.uuid();
 export const short = z.string().trim().min(1, "Required").max(200);
@@ -39,6 +39,13 @@ export const projectSchema = z.object({
 });
 export const settingsSchema = z.object({
   browser_title: short.optional(),
+  studio_url: z.string().trim().max(2048).transform((value, context) => {
+    if (!value) return null;
+    const href = studioHref(value);
+    if (href) return href;
+    context.addIssue({ code: "custom", message: "Enter the studio domain or its full HTTPS address." });
+    return z.NEVER;
+  }).optional(),
   hero_headline: short, hero_intro: long, availability_on: checkbox, availability_text: short, location_text: short,
   about_lead: long, work_heading: short, experience_heading: short, contact_cta: short,
   about_heading: short.optional(), about_background: long.optional(),
