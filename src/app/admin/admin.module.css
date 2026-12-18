@@ -87,6 +87,13 @@ html:has(.dialog[open],.mobileSidebar[open]){overflow:hidden}
 .dialogHeader h2{font:600 1.25rem/1.2 var(--sans);overflow-wrap:anywhere}
 .dialogActions{justify-content:flex-end}
 .dialogBody{padding:var(--s3);container-type:inline-size}
+.dialogBody:has(.studioAvatar){padding:0}
+.studioAvatar{display:block;width:100%;height:min(740px,calc(100dvh - 11rem));border:0}
+@media(max-width:700px),(max-height:560px){
+  .dialog[data-wide=true]:has(.studioAvatar){width:100%;max-width:100%;max-height:100dvh}
+  .dialog:has(.studioAvatar) .dialogHeader{display:none}
+  .studioAvatar{height:calc(100dvh - 5rem)}
+}
 .dialogToasts{--normal-bg:var(--bg);--normal-text:var(--ink);--normal-border:var(--line)}
 .field{display:grid;gap:var(--s1);min-width:0}
 .field label,.field span,.choices legend,.groupLegend{font:400 var(--t-label) var(--mono);letter-spacing:.045em;text-transform:uppercase}

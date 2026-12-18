@@ -1,5 +1,8 @@
 import { redirect } from "next/navigation";
 import { ContentForm } from "@/components/admin/content-form";
+import { AdminDialog } from "@/components/admin/dialog";
+import { StudioAvatar } from "@/components/admin/studio-avatar";
+import { studioHref } from "@/lib/project-link";
 import { Field, SwitchField } from "@/components/admin/form";
 import { PortraitPicker } from "@/components/admin/portrait-picker";
 import { administrator } from "@/lib/supabase/server";
@@ -12,6 +15,7 @@ export default async function Content() {
   const { data, error } = await db.from("site_settings").select("*").eq("id", 1).maybeSingle();
   if (error) throw new Error("Could not load site content.");
   const values = data ?? seedSettings;
+  const studio = studioHref(values.studio_url);
   return <ContentForm>
     <p className={styles.helper}>Wrap words in *asterisks* to make them gray.</p>
     <fieldset className={`${styles.group} ${styles.contentFields}`}>
@@ -22,6 +26,12 @@ export default async function Content() {
       <legend className={styles.groupLegend}>Portfolio Studio</legend>
       <Field name="studio_url" label="Studio URL" value={values.studio_url} required={false} maxLength={2048} />
       <p className={styles.helper}>Paste the live studio address to show “Explore in 3D” in the header. Clear this field to hide it.</p>
+      {studio && <>
+        <AdminDialog label="Edit studio avatar" title="Your studio avatar" wide>
+          <StudioAvatar href={studio} />
+        </AdminDialog>
+        <p className={styles.helper}>Saving in the avatar editor updates your public look immediately.</p>
+      </>}
     </fieldset>
     <fieldset className={`${styles.group} ${styles.contentFields}`}>
       <legend className={styles.groupLegend}>Homepage intro</legend>

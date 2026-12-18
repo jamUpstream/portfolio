@@ -7,6 +7,7 @@ import { projectSlug } from "@/lib/project-slug";
 import { seedSettings } from "@/lib/seed";
 import { mediaUrl } from "@/lib/supabase/config";
 import { administrator, sessionClient } from "@/lib/supabase/server";
+import { avatarSchema } from "./avatar";
 import type { ActionResult } from "./result";
 import {
   attachSchema, experienceSchema, groupSchema, loginSchema, portraitLimit, projectSchema, publishSchema, reorderSchema,
@@ -118,6 +119,15 @@ export async function saveProject(form: FormData): Promise<ActionResult> {
     if (id) return saved("Project saved.");
     const next = form.get("after_create") === "screenshots" ? "?addScreenshots=1#project-screenshots" : "";
     return { ...saved("Project created."), redirectTo: `/admin/projects/${data.id}${next}` };
+  });
+}
+
+export async function saveStudioAvatar(input: unknown): Promise<ActionResult> {
+  return validated(avatarSchema, input, async (db, studio_avatar) => {
+    const { data, error: problem } = await db.from("site_settings")
+      .update({ studio_avatar, updated_at: new Date().toISOString() }).eq("id", 1).select("id").single();
+    if (problem || !data) return error("Could not save the studio avatar. Try again.");
+    return saved("Studio avatar saved.");
   });
 }
 
