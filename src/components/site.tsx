@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { renderMarkup } from "@/lib/markup";
+import { projectLink } from "@/lib/project-link";
 import type { seedSettings } from "@/lib/seed";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -13,6 +14,7 @@ export function Arrow({ direction = "out" }: { direction?: "out" | "back" | "dow
 }
 
 export function Header() {
+  const studio = projectLink(process.env.STUDIO_URL);
   return (
     <header className="site-header">
       <div className="wrap">
@@ -22,6 +24,7 @@ export function Header() {
           <Link href="/#about" className="hide-m">About</Link>
           <Link href="/#experience" className="hide-m">Experience</Link>
           <Link href="/#contact">Contact</Link>
+          {studio && <a href={studio.href} className="studio-link">Explore in 3D</a>}
           <ThemeToggle />
         </nav>
       </div>
