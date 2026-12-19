@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { ContentForm } from "@/components/admin/content-form";
 import { AdminDialog } from "@/components/admin/dialog";
-import { StudioAvatar } from "@/components/admin/studio-avatar";
+import { JoinStudio, StudioAvatar } from "@/components/admin/studio-avatar";
 import { studioHref } from "@/lib/project-link";
 import { Field, SwitchField } from "@/components/admin/form";
 import { PortraitPicker } from "@/components/admin/portrait-picker";
@@ -26,12 +26,14 @@ export default async function Content() {
       <legend className={styles.groupLegend}>Portfolio Studio</legend>
       <Field name="studio_url" label="Studio URL" value={values.studio_url} required={false} maxLength={2048} />
       <p className={styles.helper}>Paste the live studio address to show “Explore in 3D” in the header. Clear this field to hide it.</p>
-      {studio && <>
-        <AdminDialog label="Edit studio avatar" title="Your studio avatar" wide>
+      <div className={styles.actions}>
+        {studio && <AdminDialog label="Edit studio avatar" title="Your studio avatar" wide>
           <StudioAvatar href={studio} />
-        </AdminDialog>
-        <p className={styles.helper}>Saving in the avatar editor updates your public look immediately.</p>
-      </>}
+        </AdminDialog>}
+        <JoinStudio />
+      </div>
+      {studio && <p className={styles.helper}>Saving in the avatar editor updates your public look immediately.</p>}
+      <p id="studio-owner-hint" className={styles.helper}>Join as James opens jam-ownstudio.vercel.app in a new tab with your saved avatar.</p>
     </fieldset>
     <fieldset className={`${styles.group} ${styles.contentFields}`}>
       <legend className={styles.groupLegend}>Homepage intro</legend>

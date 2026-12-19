@@ -8,6 +8,7 @@ import { seedSettings } from "@/lib/seed";
 import { mediaUrl } from "@/lib/supabase/config";
 import { administrator, sessionClient } from "@/lib/supabase/server";
 import { avatarSchema } from "./avatar";
+import { studioOwnerEntry } from "./studio-owner";
 import type { ActionResult } from "./result";
 import {
   attachSchema, experienceSchema, groupSchema, loginSchema, portraitLimit, projectSchema, publishSchema, reorderSchema,
@@ -120,6 +121,10 @@ export async function saveProject(form: FormData): Promise<ActionResult> {
     const next = form.get("after_create") === "screenshots" ? "?addScreenshots=1#project-screenshots" : "";
     return { ...saved("Project created."), redirectTo: `/admin/projects/${data.id}${next}` };
   });
+}
+
+export async function joinStudioAsOwner(): Promise<ActionResult> {
+  return studioOwnerEntry(await administrator());
 }
 
 export async function saveStudioAvatar(input: unknown): Promise<ActionResult> {

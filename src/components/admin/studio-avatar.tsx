@@ -2,9 +2,43 @@
 
 import { useContext, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { saveStudioAvatar } from "@/lib/admin/actions";
+import { joinStudioAsOwner, saveStudioAvatar } from "@/lib/admin/actions";
 import { DialogContext } from "./dialog";
 import styles from "@/app/admin/admin.module.css";
+
+export function JoinStudio() {
+  const [pending, setPending] = useState(false);
+
+  async function join() {
+    // Open during the click so the browser allows a new tab and preserves unsaved CMS edits.
+    const tab = window.open("about:blank", "_blank");
+    if (!tab) {
+      toast.error("Allow pop-ups for this site to open the studio.");
+      return;
+    }
+    tab.opener = null;
+    tab.document.title = "Joining Portfolio Studio";
+    tab.document.body.textContent = "Joining as James…";
+    setPending(true);
+    try {
+      const result = await joinStudioAsOwner();
+      if (!result.ok || !result.redirectTo) {
+        tab.close();
+        toast.error(result.message);
+      } else if (!tab.closed) {
+        tab.location.replace(result.redirectTo);
+      }
+    } catch {
+      tab.close();
+      toast.error("Could not open the studio. Check your connection and try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <button type="button" className={styles.button} disabled={pending} aria-busy={pending}
+    aria-describedby="studio-owner-hint" onClick={join}>{pending ? "Joining…" : "Join as James"}</button>;
+}
 
 export function StudioAvatar({ href }: { href: string }) {
   const dialog = useContext(DialogContext);
