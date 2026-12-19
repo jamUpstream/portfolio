@@ -44,7 +44,7 @@ begin
   if guest.x<>5.5 or guest.z<>4 or guest.dance<>0 then raise exception 'Arcade movement failed'; end if;
   for spot in select * from (values
     (1004,-5.501,0,0),(1004,5.501,0,0),(1004,0,-4.001,0),(1004,0,4.001,0),
-    (1004,-3.75,2.3,-1),(1004,3.75,2.3,1),(1006,0,0,0)
+    (1004,-3.75,2.3,-1),(1004,3.75,2.3,1),(1007,0,0,0)
   ) invalid(room,x,z,seat) loop
     begin
       perform public.studio_sync(token,spot.room,spot.x,spot.z,0,spot.seat,outfit);
@@ -71,7 +71,7 @@ begin
     perform public.studio_arcade(token,1,null);
     raise exception 'Immediate repeat start accepted';
   exception when raise_exception then if sqlerrm<>'Wait before restarting' then raise; end if; end;
-  for spot in select * from (values (null,null),(4,null),(0,1),(1,-1),(1,1000000)) invalid(game,score) loop
+  for spot in select * from (values (null,null),(5,null),(0,1),(1,-1),(1,1000000)) invalid(game,score) loop
     begin
       perform public.studio_arcade(token,spot.game,spot.score);
       raise exception 'Invalid score accepted %',spot;
