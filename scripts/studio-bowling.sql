@@ -41,7 +41,7 @@ begin
   if guest.x<>5.5 or guest.z<>4 or guest.dance<>0 then raise exception 'Bowling movement failed'; end if;
   for spot in select * from (values
     (1006,-5.501,0,0),(1006,5.501,0,0),(1006,0,-4.001,0),(1006,0,4.001,0),
-    (1006,-3.75,2.3,-1),(1006,3.75,2.3,1),(1007,0,0,0)
+    (1006,-3.75,2.3,-1),(1006,3.75,2.3,1),(1008,0,0,0)
   ) invalid(room,x,z,seat) loop
     begin
       perform public.studio_sync(token,spot.room,spot.x,spot.z,0,spot.seat,outfit);
