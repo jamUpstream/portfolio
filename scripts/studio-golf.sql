@@ -42,7 +42,7 @@ begin
   if guest.x<>14.5 or guest.z<>10.5 or guest.dance<>0 then raise exception 'Golf movement failed'; end if;
   for spot in select * from (values
     (1007,-14.501,0,0),(1007,14.501,0,0),(1007,0,-10.501,0),(1007,0,10.501,0),
-    (1007,-3.75,2.3,-1),(1007,3.75,2.3,1),(1008,0,0,0),(1006,14.5,0,0),(1004,0,10.5,0)
+    (1007,-3.75,2.3,-1),(1007,3.75,2.3,1),(1009,0,0,0),(1006,14.5,0,0),(1004,0,10.5,0)
   ) invalid(room,x,z,seat) loop
     begin
       perform public.studio_sync(token,spot.room,spot.x,spot.z,0,spot.seat,outfit);
