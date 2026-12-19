@@ -44,7 +44,7 @@ begin
   if guest.x<>5.5 or guest.z<>4 or guest.dance<>0 then raise exception 'Arcade movement failed'; end if;
   for spot in select * from (values
     (1004,-5.501,0,0),(1004,5.501,0,0),(1004,0,-4.001,0),(1004,0,4.001,0),
-    (1004,-3.75,2.3,-1),(1004,3.75,2.3,1),(1005,0,0,0)
+    (1004,-3.75,2.3,-1),(1004,3.75,2.3,1),(1006,0,0,0)
   ) invalid(room,x,z,seat) loop
     begin
       perform public.studio_sync(token,spot.room,spot.x,spot.z,0,spot.seat,outfit);

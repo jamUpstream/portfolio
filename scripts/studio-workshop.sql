@@ -35,7 +35,7 @@ begin
 
   for spot in select * from (values
     (1003,-5.501,0,0),(1003,5.501,0,0),(1003,0,-4.001,0),(1003,0,4.001,0),
-    (1003,-3.75,2.3,-1),(1003,3.75,2.3,1),(1005,0,0,0)
+    (1003,-3.75,2.3,-1),(1003,3.75,2.3,1),(1006,0,0,0)
   ) invalid(room,x,z,seat) loop
     begin
       perform public.studio_sync(token,spot.room,spot.x,spot.z,0,spot.seat,outfit);
